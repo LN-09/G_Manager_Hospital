@@ -1,28 +1,29 @@
 #include "models/Doctor.h"
 #include <iostream>
 
-Doctor::Doctor(const std::string& id, const std::string& name, const std::string& phone, const std::string& specialty)
-    : Person(id, name, phone), specialty_(specialty), active_(true) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+using namespace std;
+
+Doctor::Doctor(string fullName, string specialty, string phone) {
+    this->fullName = fullName;
+    this->specialty = specialty;
+    this->phone = phone;
 }
 
-const std::string& Doctor::getSpecialty() const {
-    return specialty_;
+Doctor::~Doctor() {
+    
 }
 
-bool Doctor::isActive() const {
-    return active_;
-}
-
-bool Doctor::setSpecialty(const std::string& specialty) {
-    // TODO
-    return false;
+Doctor Doctor::updateInformation(string fullName, string specialty, string phone) {
+    this->fullName = fullName;
+    this->specialty = specialty;
+    this->phone = phone;
+    return *this;
 }
 
 void Doctor::setActive(bool active) {
-    active_ = active;
+    this->active = active;
 }
 
-void Doctor::printInfo() const {
-    // TODO
+bool Doctor::isActive() const {
+    return this->active;
 }
