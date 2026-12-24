@@ -1,17 +1,20 @@
-#pragma once
-// Bác sĩ (là một Person), có chuyên khoa và trạng thái
-#include "models/Person.h"
+#include <string>
+#include <iostream>
 
-class Doctor : public Person {
-private:
-    std::string specialty_;
-    bool active_;
+using namespace std;
 
-public:
-    Doctor(const std::string& id, const std::string& name, const std::string& phone, const std::string& specialty);
-    const std::string& getSpecialty() const;
-    bool isActive() const;
-    bool setSpecialty(const std::string& specialty);
-    void setActive(bool active);
-    void printInfo() const override;
+class Doctor{
+    private:
+        int id;
+        string fullName;
+        string specialty; //chuyên khoa
+        string phone;
+        bool active = 1;
+    public:
+        Doctor (string fullName, string specialty, string phone);
+        ~Doctor();
+
+        bool isActive() const;
+        Doctor updateInformation(string fullName, string specialty, string phone);
+        void setActive(bool active);
 };
