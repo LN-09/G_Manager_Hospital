@@ -6,3 +6,6 @@ void invoiceMenu(InvoiceManager& manager) {
     // TODO: vòng lặp menu, nhập dữ liệu, gọi manager
     std::cout << "Chuc nang dang phat trien\n";
 }
+int main(){
+  std::cout <<"Chistaam baka"<<std::endl;
+}
