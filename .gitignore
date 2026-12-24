@@ -1,0 +1,4 @@
+build/
+//g++ -std=c++17 -Wall -Wextra -Wshadow -I //*Điền file /include/.. src/..  // -o till
+
+
