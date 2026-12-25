@@ -1,23 +1,21 @@
 #include "services/LabTestService.h"
-#include <cmath>
-#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 
-LabTestService::LabTestService(const std::string& id, const std::string& name, double basePrice, double materialFee)
-    : MedicalService(id, name, basePrice), materialFee_(materialFee) {
-    if (!std::isfinite(materialFee) || materialFee < 0)
-        throw std::invalid_argument("Phi vat tu phai tu 0 tro len");
+LabTestService::LabTestService(const std::string& id, const std::string& name, long long basePrice, int testCount)
+    : MedicalService(id, name, basePrice), testCount_(testCount) {
+    if (testCount <= 0 || testCount > 1000)
+        throw std::invalid_argument("So chi so phai tu 1 den 1000");
 }
 
-double LabTestService::calculateCost(int quantity) const {
+long long LabTestService::calculateCost(int quantity) const {
     if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return getBasePrice() * quantity + materialFee_;
+    return getBasePrice() * testCount_ * quantity;
 }
 
 std::string LabTestService::getType() const { return "LabTest"; }
 
 void LabTestService::printInfo() const {
     MedicalService::printInfo();
-    std::cout << " | Phi vat tu: " << materialFee_ << "\n";
+    std::cout << " | So chi so: " << testCount_ << "\n";
 }

@@ -1,23 +1,21 @@
 #include "services/ExaminationService.h"
-#include <cmath>
-#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 
-ExaminationService::ExaminationService(const std::string& id, const std::string& name, double basePrice, double expertFee)
-    : MedicalService(id, name, basePrice), expertFee_(expertFee) {
-    if (!std::isfinite(expertFee) || expertFee < 0)
-        throw std::invalid_argument("Phu phi chuyen gia phai tu 0 tro len");
+ExaminationService::ExaminationService(const std::string& id, const std::string& name, long long basePrice, long long specialtyFee)
+    : MedicalService(id, name, basePrice), specialtyFee_(specialtyFee) {
+    if (specialtyFee < 0 || specialtyFee > MAX_MONEY)
+        throw std::invalid_argument("Phu phi chuyen khoa phai tu 0 den 1000000000");
 }
 
-double ExaminationService::calculateCost(int quantity) const {
+long long ExaminationService::calculateCost(int quantity) const {
     if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return (getBasePrice() + expertFee_) * quantity;
+    return (getBasePrice() + specialtyFee_) * quantity;
 }
 
 std::string ExaminationService::getType() const { return "Examination"; }
 
 void ExaminationService::printInfo() const {
     MedicalService::printInfo();
-    std::cout << " | Phu phi chuyen gia: " << expertFee_ << "\n";
+    std::cout << " | Phu phi chuyen khoa: " << specialtyFee_ << "\n";
 }

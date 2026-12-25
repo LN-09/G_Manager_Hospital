@@ -13,7 +13,7 @@ MedicalService* ServiceCatalog::findById(const std::string& id) {
     return nullptr;
 }
 
-bool ServiceCatalog::updatePrice(const std::string& id, double price) {
+bool ServiceCatalog::updatePrice(const std::string& id, long long price) {
     MedicalService* s = findById(id);
     return s && s->setBasePrice(price);
 }
