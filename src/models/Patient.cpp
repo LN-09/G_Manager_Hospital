@@ -1,26 +1,80 @@
 #include "models/Patient.h"
 
-Patient::Patient(string fullName, string birthDate, string gender, string address, string phone) {
-    // TODO: Implement constructor
+// Constructor (hàm tạo)
+Patient::Patient(
+    std::string fullName,
+    std::string birthDate,
+    std::string gender,
+    std::string address,
+    std::string phone
+) {
+    this->id = 0;
+    this->fullName = fullName;
+    this->birthDate = birthDate;
+    this->gender = gender;
+    this->address = address;
+    this->phone = phone;
 }
 
+
+// Destructor
 Patient::~Patient() {
-    // TODO: Implement destructor
 }
 
-void Patient::updateInformation(string fullName, string birthDate, string gender, string address, string phone) {
-    // TODO: Implement update information
+// Getter
+// int Patient::getId() const {
+//     return id;
+// }// lỗi
+std::string Patient::getFullName() const {
+    return fullName;
+}
+std::string Patient::getBirthDate() const {
+    return birthDate;
+}
+std::string Patient::getGender() const {
+    return gender;
+}
+std::string Patient::getAddress() const {
+    return address;
+}
+std::string Patient::getPhone() const {
+    return phone;
 }
 
+// Cập nhật bệnh nhân
+void Patient::updateInformation(
+    std::string fullName,
+    std::string birthDate,
+    std::string gender,
+    std::string address,
+    std::string phone
+) {
+    this->fullName = fullName;
+    this->birthDate = birthDate;
+    this->gender = gender;
+    this->address = address;
+    this->phone = phone;
+}
+
+// Hiển thị một bệnh nhân
 void Patient::displayInformation() const {
-    // TODO: Implement display information
+    std::cout << "\n========== THONG TIN BENH NHAN ==========\n";
+    std::cout << "ID: " << id << '\n';
+    std::cout << "Ho ten: " << fullName << '\n';
+    std::cout << "Ngay sinh: " << birthDate << '\n';
+    std::cout << "Gioi tinh: " << gender << '\n';
+    std::cout << "Dia chi: " << address << '\n';
+    std::cout << "So dien thoai: " << phone << '\n';
+    std::cout << "=========================================\n";
 }
 
+// Hiển thị thông tin bệnh nhân
 void Patient::ListPatient() const {
-    // TODO: Implement list patient
+    displayInformation();
 }
 
-Patient* findPatientByKeyWord(const string& keyword) {
-    // TODO: Implement find patient by key word
+// Tìm bệnh nhân theo từ khóa
+Patient* findPatientByKeyWord(const std::string& keyword) {
+    // Chưa triển khai vì chưa có danh sách bệnh nhân.
     return nullptr;
 }
