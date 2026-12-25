@@ -2,25 +2,30 @@
 #include <iostream>
 
 bool ServiceCatalog::add(std::unique_ptr<MedicalService> service) {
-    // TODO
-    return false;
+    if (!service || findById(service->getId())) return false;
+    services_.push_back(std::move(service));
+    return true;
 }
 
 MedicalService* ServiceCatalog::findById(const std::string& id) {
-    // TODO
+    for (const auto& s : services_)
+        if (s->getId() == id) return s.get();
     return nullptr;
 }
 
 bool ServiceCatalog::updatePrice(const std::string& id, double price) {
-    // TODO
-    return false;
+    MedicalService* s = findById(id);
+    return s && s->setBasePrice(price);
 }
 
 bool ServiceCatalog::discontinue(const std::string& id) {
-    // TODO
-    return false;
+    MedicalService* s = findById(id);
+    if (!s || !s->isAvailable()) return false;
+    s->discontinue();
+    return true;
 }
 
 void ServiceCatalog::printAll() const {
-    // TODO
+    if (services_.empty()) std::cout << "Chua co dich vu nao\n";
+    for (const auto& s : services_) s->printInfo();  // da hinh
 }

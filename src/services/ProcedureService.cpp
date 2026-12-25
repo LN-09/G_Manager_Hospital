@@ -1,20 +1,23 @@
 #include "services/ProcedureService.h"
+#include <cmath>
+#include <iomanip>
 #include <iostream>
+#include <stdexcept>
 
 ProcedureService::ProcedureService(const std::string& id, const std::string& name, double basePrice, double complexity)
     : MedicalService(id, name, basePrice), complexity_(complexity) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+    if (!std::isfinite(complexity) || complexity < 1)
+        throw std::invalid_argument("He so phuc tap phai tu 1 tro len");
 }
 
 double ProcedureService::calculateCost(int quantity) const {
-    // TODO: basePrice * quantity * complexity
-    return 0.0;
+    if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
+    return getBasePrice() * quantity * complexity_;
 }
 
-std::string ProcedureService::getType() const {
-    return "Procedure";
-}
+std::string ProcedureService::getType() const { return "Procedure"; }
 
 void ProcedureService::printInfo() const {
-    // TODO
+    MedicalService::printInfo();
+    std::cout << " | He so phuc tap: " << std::setprecision(2) << complexity_ << std::setprecision(0) << "\n";
 }
