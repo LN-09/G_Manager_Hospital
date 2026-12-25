@@ -1,24 +1,26 @@
 #include "models/Patient.h"
-#include <iostream>
 
-Patient::Patient(const std::string& id, const std::string& name, const std::string& phone, int birthYear, const std::string& address)
-    : Person(id, name, phone), birthYear_(birthYear), address_(address) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+Patient::Patient(string fullName, string birthDate, string gender, string address, string phone) {
+    // TODO: Implement constructor
 }
 
-int Patient::getBirthYear() const {
-    return birthYear_;
+Patient::~Patient() {
+    // TODO: Implement destructor
 }
 
-const std::string& Patient::getAddress() const {
-    return address_;
+void Patient::updateInformation(string fullName, string birthDate, string gender, string address, string phone) {
+    // TODO: Implement update information
 }
 
-bool Patient::setAddress(const std::string& address) {
-    // TODO
-    return false;
+void Patient::displayInformation() const {
+    // TODO: Implement display information
 }
 
-void Patient::printInfo() const {
-    // TODO
+void Patient::ListPatient() const {
+    // TODO: Implement list patient
+}
+
+Patient* findPatientByKeyWord(const string& keyword) {
+    // TODO: Implement find patient by key word
+    return nullptr;
 }

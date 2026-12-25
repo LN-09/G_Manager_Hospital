@@ -6,7 +6,6 @@
 class PatientManager {
 private:
     std::vector<Patient> patients_;
-
 public:
     bool add(const Patient& patient);
     Patient* findById(const std::string& id);
