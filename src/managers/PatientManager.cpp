@@ -1,21 +1,37 @@
 #include "managers/PatientManager.h"
 #include <iostream>
 
-bool PatientManager::add(const Patient& patient) {
-    // TODO
-    return false;
+//constructor
+PatientManager::PatientManager(){
+    nextId = 1;
 }
 
-Patient* PatientManager::findById(const std::string& id) {
-    // TODO
-    return nullptr;
+//thêm bệnh nhân mới
+void PatientManager::addPatient(){
+    // Tạo đối tượng bệnh nhân rỗng
+    Patient patient("", "", "", "", "");
+    // Cho bệnh nhân tự nhập thông tin đăng ký
+    patient.registerPatient();
+    // Cấp ID tự động
+    patient.setId(nextId);
+    // Thêm bệnh nhân vào danh sách
+    patients_.push_back(patient);
+    std::cout << "\nDang ky thanh cong!\n";
+    std::cout << "Ma benh nhan cua ban la: " << nextId << '\n';
+    // Tăng ID cho bệnh nhân tiếp theo
+    nextId++;
 }
 
-std::vector<const Patient*> PatientManager::search(const std::string& keyword) const {
-    // TODO
-    return {};
-}
+// Hiển thị danh sách bệnh nhân
+void PatientManager::listPatients() const {
+    if (patients_.empty()) {
+        std::cout << "\nDanh sach benh nhan dang trong!\n";
+        return;
+    }
 
-const std::vector<Patient>& PatientManager::getAll() const {
-    return patients_;
+    std::cout << "\n========== DANH SACH BENH NHAN ==========\n";
+
+    for (int i = 0; i < static_cast<int>(patients_.size()); i++) {
+        patients_[i].displayInformation();//??????? cần xem kỹ
+    }
 }
