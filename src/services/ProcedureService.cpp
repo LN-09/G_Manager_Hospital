@@ -4,20 +4,20 @@
 #include <iostream>
 #include <stdexcept>
 
-ProcedureService::ProcedureService(const std::string& id, const std::string& name, double basePrice, double complexity)
+ProcedureService::ProcedureService(const std::string& id, const std::string& name, long long basePrice, double complexity)
     : MedicalService(id, name, basePrice), complexity_(complexity) {
-    if (!std::isfinite(complexity) || complexity < 1)
-        throw std::invalid_argument("He so phuc tap phai tu 1 tro len");
+    if (!std::isfinite(complexity) || complexity < 1 || complexity > 10)
+        throw std::invalid_argument("He so phuc tap phai tu 1 den 10");
 }
 
-double ProcedureService::calculateCost(int quantity) const {
+long long ProcedureService::calculateCost(int quantity) const {
     if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return getBasePrice() * quantity * complexity_;
+    return std::llround(getBasePrice() * quantity * complexity_);
 }
 
 std::string ProcedureService::getType() const { return "Procedure"; }
 
 void ProcedureService::printInfo() const {
     MedicalService::printInfo();
-    std::cout << " | He so phuc tap: " << std::setprecision(2) << complexity_ << std::setprecision(0) << "\n";
+    std::cout << " | He so phuc tap: " << std::fixed << std::setprecision(2) << complexity_ << "\n";
 }
