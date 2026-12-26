@@ -1,4 +1,5 @@
 #include <string>
+#include <vector>
 #include <iostream>
 using namespace std;
 
@@ -14,8 +15,11 @@ class Patient{
         Patient(string fullName, string birthDate, string gender, string address, string phone);
         ~Patient();
 
+        // Setter ID
+        void setId(int id);
+
         // Getter
-        std::string getId() const;
+        int getId() const;
         std::string getFullName() const;
         std::string getBirthDate() const;
         std::string getGender() const;
@@ -23,7 +27,10 @@ class Patient{
         std::string getPhone() const;
 
         void updateInformation(string fullName, string birthDate, string gender, string address, string phone);
+        // Bệnh nhân tự đăng ký
+        void registerPatient();
         void displayInformation() const;
-        void ListPatient() const;
-        friend Patient* findPatientByKeyWord(const string& keyword);
+        // void ListPatient() const;
+        // friend Patient* findPatientByKeyWord(const std::vector<Patient>& patients,
+        // const std::string& keyword); chuyển sang patientmanager
 };  
