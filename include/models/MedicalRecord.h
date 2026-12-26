@@ -1,36 +1,37 @@
 #pragma once
-// Phiếu khám: chứa danh sách ServiceUsage (Composition)
+
+#include <iostream>
 #include <string>
 #include <vector>
-#include "models/ServiceUsage.h"
-#include "services/MedicalService.h"
+#include <ctime>
 
-// Open -> Completed -> Paid; chỉ hủy được khi chưa thanh toán
-enum class RecordStatus { Open, Completed, Paid, Cancelled };
+
+enum class RecordStatus {
+    REGISTERED,
+    PENDING_PAYMENT,
+    PAID_WAITING,
+    EXAMINING,
+    COMPLETED,
+    CANCELLED
+};
+
 
 class MedicalRecord {
-private:
-    std::string id_;
-    std::string patientId_;
-    std::string doctorId_;
-    std::string reason_;
-    std::string diagnosis_;
-    std::vector<ServiceUsage> usages_;
-    RecordStatus status_;
-
-public:
-    MedicalRecord(const std::string& id, const std::string& patientId, const std::string& doctorId, const std::string& reason);
-    const std::string& getId() const;
-    const std::string& getPatientId() const;
-    const std::string& getDoctorId() const;
-    RecordStatus getStatus() const;
-    const std::vector<ServiceUsage>& getUsages() const;
-    bool setDiagnosis(const std::string& diagnosis);
-    bool addService(const MedicalService& service, int quantity);
-    bool removeService(const std::string& serviceId);
-    double calculateTotal() const;
-    bool complete();
-    bool cancel();
-    bool markPaid();
-    void printDetail() const;
+    private:
+        const int id;
+        int patientId;
+        int doctorId;
+        const std::tm createdAt;
+        std::string reason;
+        std::string diagnosis; //Kết quả chuẩn đoán
+        RecordStatus status;
+        // vector<ServiceItem> items;
+    public:
+        MedicalRecord();
+        void startExamination();
+        void addService();
+        void removeService();
+        long long calculateTotal() const;
+        void completeExamination(std::string diagnosis);
+        void cancel();
 };
