@@ -45,7 +45,7 @@ void addService(ServiceCatalog& catalog) {
         std::cout << "Loai khong hop le\n";
         return;
     }
-    const std::string id = readLine("Ma dich vu: ");
+    const std::string id = catalog.nextId();
     const std::string name = readLine("Ten dich vu: ");
     const long long price = readInteger("Don gia: ");
 
@@ -66,7 +66,8 @@ void addService(ServiceCatalog& catalog) {
         else if (type == "2") s = std::make_unique<LabTestService>(id, name, price, testCount);
         else if (type == "3") s = std::make_unique<ImagingService>(id, name, price, fee);
         else s = std::make_unique<ProcedureService>(id, name, price, complexity);
-        std::cout << (catalog.add(std::move(s)) ? "Da them\n" : "Trung ma dich vu\n");
+        if (catalog.add(std::move(s))) std::cout << "Da them, ma: " << id << "\n";
+        else std::cout << "Trung ma dich vu\n";
     } catch (const std::invalid_argument& e) {
         std::cout << "Loi: " << e.what() << "\n";
     }
@@ -100,7 +101,7 @@ void calculate(ServiceCatalog& catalog) {
     std::cout << "Chi phi: " << s->calculateCost(static_cast<int>(q)) << " VND\n";
 }
 
-}
+}  // namespace
 
 void serviceMenu(ServiceCatalog& catalog) {
     while (std::cin) {
