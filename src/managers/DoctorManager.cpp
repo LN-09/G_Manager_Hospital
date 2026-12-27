@@ -21,7 +21,7 @@ bool DoctorManager::add(const Doctor& doctor){
     return true;
 }
 
-Doctor* DoctorManager::findById(const std::string& id){
+Doctor* DoctorManager::findById(int id){
     for (Doctor& doctor : doctors_){
         if (doctor.getId() == id){
             return &doctor;
@@ -35,7 +35,7 @@ std::vector<const Doctor*> DoctorManager::search(const std::string& keyword) con
     std::string key = toLower(keyword);
 
     for (const Doctor& doctor : doctors_){
-        if (toLower(doctor.getId()).find(key) != std::string::npos ||
+        if (std::to_string(doctor.getId()).find(key) != std::string::npos ||
             toLower(doctor.getName()).find(key) != std::string::npos ||
             toLower(doctor.getSpecialty()).find(key) != std::string::npos ||
             toLower(doctor.getPhone()).find(key) != std::string::npos) {
@@ -45,7 +45,7 @@ std::vector<const Doctor*> DoctorManager::search(const std::string& keyword) con
     return results;
 }
 
-bool DoctorManager::setActive(const std::string& id, bool active){
+bool DoctorManager::setActive(int id, bool active){
     Doctor* doctor = findById(id);
     if (doctor == nullptr) {
         return false;

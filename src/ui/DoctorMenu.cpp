@@ -1,5 +1,6 @@
 #include "ui/DoctorMenu.h"
 
+#include <charconv>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -11,6 +12,12 @@ namespace{
         std::string line;
         std::getline(std::cin, line);
         return line;
+    }
+
+    bool parseDoctorId(const std::string &text, int &id){
+        const char *end = text.data() + text.size();
+        auto result = std::from_chars(text.data(), end, id);
+        return result.ec == std::errc{} && result.ptr == end;
     }
 
     int readMenuChoice(){
@@ -36,12 +43,16 @@ namespace{
     }
 
     void handleAddDoctor(DoctorManager &manager){
-        std::string id = readLine("Nhap ma bac si: ");
+        std::string idText = readLine("Nhap ma bac si: ");
         std::string name = readLine("Nhap ho ten: ");
         std::string phone = readLine("Nhap so dien thoai: ");
         std::string specialty = readLine("Nhap chuyen khoa: ");
 
         try{
+            int id;
+            if (!parseDoctorId(idText, id)){
+                throw std::invalid_argument("Ma bac si");
+            }
             Doctor doctor(id, name, phone, specialty, true);
             if (manager.add(doctor)){
                 std::cout << "Them bac si thanh cong!\n";
@@ -54,10 +65,11 @@ namespace{
     }
 
     void handleUpdateDoctor(DoctorManager &manager){
-        std::string id = readLine("Nhap ma bac si can sua: ");
-        Doctor *doctor = manager.findById(id);
+        std::string idText = readLine("Nhap ma bac si can sua: ");
+        int id;
+        Doctor *doctor = parseDoctorId(idText, id) ? manager.findById(id) : nullptr;
         if (doctor == nullptr){
-            std::cout << "Khong tim thay bac si co ma: " << id << "\n";
+            std::cout << "Khong tim thay bac si co ma: " << idText << "\n";
             return;
         }
 
@@ -97,10 +109,11 @@ namespace{
     }
 
     void handleToggleActive(DoctorManager &manager){
-        std::string id = readLine("Nhap ma bac si can doi trang thai: ");
-        Doctor *doctor = manager.findById(id);
+        std::string idText = readLine("Nhap ma bac si can doi trang thai: ");
+        int id;
+        Doctor *doctor = parseDoctorId(idText, id) ? manager.findById(id) : nullptr;
         if (doctor == nullptr){
-            std::cout << "Khong tim thay bac si co ma: " << id << "\n";
+            std::cout << "Khong tim thay bac si co ma: " << idText << "\n";
             return;
         }
 

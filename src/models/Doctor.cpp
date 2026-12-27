@@ -14,35 +14,57 @@ namespace{
     }
 }
 
-Doctor::Doctor(const std::string &id,
+Doctor::Doctor(int id,
                const std::string &name,
                const std::string &specialty,
                const std::string &phone,
                bool active)
-    : Person(id, name, phone), specialty_(specialty), active_(active){
-    if (!isNotBlank(specialty_)){
+    : id(id), fullName(name), specialty(specialty), phone(phone), active(active){
+    if (!isNotBlank(specialty)){
         throw std::invalid_argument("Chuyen khoa khong duoc rong!");
     }
 }
 
+int Doctor::getId() const{
+    return id;
+}
+
+const std::string &Doctor::getName() const{
+    return fullName;
+}
+
 const std::string &Doctor::getSpecialty() const{
-    return specialty_;
+    return specialty;
+}
+
+const std::string &Doctor::getPhone() const{
+    return phone;
 }
 
 bool Doctor::isActive() const{
-    return active_;
+    return active;
+}
+
+bool Doctor::setName(const std::string &){
+    // TODO
+    return false;
 }
 
 bool Doctor::setSpecialty(const std::string &specialty){
     if (!isNotBlank(specialty)){
         return false;
     }
-    specialty_ = specialty;
+    this->specialty = specialty;
     return true;
 }
 
+bool Doctor::setPhone(const std::string &){
+    // TODO
+    return false;
+}
+
 void Doctor::setActive(bool active){
-    active_ = active;
+    this->active = active;
 }
 
 bool Doctor::updateInformation(const std::string &name,
@@ -63,15 +85,15 @@ bool Doctor::updateInformation(const std::string &name,
         return false;
     }
 
-    specialty_ = specialty;
+    this->specialty = specialty;
     return true;
 }
 
 void Doctor::printInfo() const{
     std::cout << "[" << getId() << "] "
               << getName()
-              << " | Chuyen khoa: " << specialty_
+              << " | Chuyen khoa: " << specialty
               << " | SDT: " << getPhone()
-              << " | Trang thai: " << (active_ ? "Dang hoat dong" : "Ngung hoat dong")
+              << " | Trang thai: " << (active ? "Dang hoat dong" : "Ngung hoat dong")
               << '\n';
 }

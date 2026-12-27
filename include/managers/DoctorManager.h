@@ -9,8 +9,8 @@ class DoctorManager{
 
     public:
         bool add(const Doctor& doctor);
-        Doctor* findById(const std::string& id);
+        Doctor* findById(int id);
         std::vector<const Doctor*> search(const std::string& keyword) const;
-        bool setActive(const std::string& id, bool active);
+        bool setActive(int id, bool active);
         const std::vector<Doctor>& getAll() const;
 };
