@@ -4,7 +4,7 @@
 // #include <vector>
 // #include "services/MedicalService.h"
 
-// class ServiceCatalog {
+// class ServiceManager {
 // private:
 //     std::vector<std::unique_ptr<MedicalService>> services_;
 
@@ -21,7 +21,7 @@
 #include <vector>
 #include "services/MedicalService.h"
 
-class ServiceCatalog {
+class ServiceManager {
 private:
     std::vector<std::unique_ptr<MedicalService>> services_;
 

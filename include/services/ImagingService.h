@@ -4,7 +4,7 @@
 
 class ImagingService : public MedicalService {
 private:
-    long long technicalFee_;
+    long long technicalFee;
 
 public:
     ImagingService(const std::string& id, const std::string& name, long long basePrice, long long technicalFee);

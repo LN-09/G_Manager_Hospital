@@ -1,9 +1,9 @@
 #include "ui/ServiceMenu.h"
 #include <iostream>
 #include <stdexcept>
-#include "services/ExaminationService.h"
+#include "services/Consultation.h"
 #include "services/ImagingService.h"
-#include "services/LabTestService.h"
+#include "services/LaboratoryTest.h"
 #include "services/ProcedureService.h"
 
 namespace {
@@ -38,7 +38,7 @@ double readDecimal(const std::string& prompt) {
     }
 }
 
-void addService(ServiceCatalog& catalog) {
+void addService(ServiceManager& catalog) {
     const std::string type =
         readLine("Loai (1.Kham 2.Xet nghiem 3.Chan doan hinh anh 4.Thu thuat): ");
     if (type != "1" && type != "2" && type != "3" && type != "4") {
@@ -62,8 +62,8 @@ void addService(ServiceCatalog& catalog) {
     // Chi can biet loai luc tao doi tuong; tinh tien thi dung da hinh
     try {
         std::unique_ptr<MedicalService> s;
-        if (type == "1") s = std::make_unique<ExaminationService>(id, name, price, fee);
-        else if (type == "2") s = std::make_unique<LabTestService>(id, name, price, testCount);
+        if (type == "1") s = std::make_unique<Consultation>(id, name, price, fee);
+        else if (type == "2") s = std::make_unique<LaboratoryTest>(id, name, price, testCount);
         else if (type == "3") s = std::make_unique<ImagingService>(id, name, price, fee);
         else s = std::make_unique<ProcedureService>(id, name, price, complexity);
         if (catalog.add(std::move(s))) std::cout << "Da them, ma: " << id << "\n";
@@ -73,7 +73,7 @@ void addService(ServiceCatalog& catalog) {
     }
 }
 
-void updateService(ServiceCatalog& catalog) {
+void updateService(ServiceManager& catalog) {
     MedicalService* s = catalog.findById(readLine("Ma dich vu: "));
     if (!s) {
         std::cout << "Khong tim thay\n";
@@ -87,7 +87,7 @@ void updateService(ServiceCatalog& catalog) {
     s->printInfo();
 }
 
-void calculate(ServiceCatalog& catalog) {
+void calculate(ServiceManager& catalog) {
     const MedicalService* s = catalog.findById(readLine("Ma dich vu: "));
     if (!s || !s->isAvailable()) {
         std::cout << "Khong tim thay hoac da ngung cung cap\n";
@@ -103,7 +103,7 @@ void calculate(ServiceCatalog& catalog) {
 
 }  // namespace
 
-void serviceMenu(ServiceCatalog& catalog) {
+void serviceMenu(ServiceManager& catalog) {
     while (std::cin) {
         const std::string c = readLine(
             "\n--- DICH VU Y TE ---\n1. Them\n2. Xem danh sach\n3. Cap nhat\n"

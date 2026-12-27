@@ -1,7 +1,7 @@
 #include "managers/RecordManager.h"
 #include <iostream>
 
-RecordManager::RecordManager(PatientManager& patients, DoctorManager& doctors, ServiceCatalog& services)
+RecordManager::RecordManager(PatientManager& patients, DoctorManager& doctors, ServiceManager& services)
     : patients_(patients), doctors_(doctors), services_(services) {
     // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
 }

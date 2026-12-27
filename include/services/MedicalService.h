@@ -4,10 +4,10 @@
 
 class MedicalService {
 private:
-    std::string id_;
-    std::string name_;
-    long long basePrice_;
-    bool active_;
+    std::string id;
+    std::string name;
+    long long basePrice;
+    bool active;
 
 public:
     static constexpr long long MAX_MONEY = 1000000000LL;

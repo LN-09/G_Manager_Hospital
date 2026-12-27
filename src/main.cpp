@@ -10,7 +10,7 @@
 int main() {
     PatientManager patients;
     DoctorManager doctors;
-    ServiceCatalog catalog;
+    ServiceManager catalog;
     RecordManager records(patients, doctors, catalog);
     InvoiceManager invoices(records);
     loadSampleData(patients, doctors, catalog);
