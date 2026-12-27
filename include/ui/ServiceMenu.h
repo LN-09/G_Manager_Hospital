@@ -1,5 +1,5 @@
 #pragma once
 // Menu danh mục dịch vụ
-#include "managers/ServiceCatalog.h"
+#include "managers/ServiceManager.h"
 
-void serviceMenu(ServiceCatalog& catalog);
+void serviceMenu(ServiceManager& catalog);

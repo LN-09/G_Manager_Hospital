@@ -2,15 +2,15 @@
 // Một dòng dịch vụ đã dùng; chốt giá tại thời điểm ghi nhận
 #include <string>
 
-class ServiceUsage {
+class ServiceItem {
 private:
-    std::string serviceId_;
-    std::string serviceName_;
-    int quantity_;
-    double cost_;
+    std::string serviceId;
+    std::string serviceName;
+    int quantity;
+    double unitCost;
 
 public:
-    ServiceUsage(const std::string& serviceId, const std::string& serviceName, int quantity, double cost);
+    ServiceItem(const std::string& serviceId, const std::string& serviceName, int quantity, double cost);
     const std::string& getServiceId() const;
     const std::string& getServiceName() const;
     int getQuantity() const;

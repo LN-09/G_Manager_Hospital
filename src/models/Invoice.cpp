@@ -1,7 +1,7 @@
 #include "models/Invoice.h"
 #include <iostream>
 
-Invoice::Invoice(const std::string& id, const std::string& recordId, const std::vector<ServiceUsage>& lines)
+Invoice::Invoice(const std::string& id, const std::string& recordId, const std::vector<ServiceItem>& lines)
     : id_(id), recordId_(recordId), lines_(lines), paid_(false) {
     // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
 }

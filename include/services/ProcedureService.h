@@ -7,8 +7,8 @@ private:
     double complexity_;
 
 public:
-    ProcedureService(const std::string& id, const std::string& name, double basePrice, double complexity);
-    double calculateCost(int quantity) const override;
+    ProcedureService(const std::string& id, const std::string& name, long long basePrice, double complexity);
+    long long calculateCost(int quantity) const override;
     std::string getType() const override;
     void printInfo() const override;
 };

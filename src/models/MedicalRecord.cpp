@@ -22,7 +22,7 @@ RecordStatus MedicalRecord::getStatus() const {
     return status_;
 }
 
-const std::vector<ServiceUsage>& MedicalRecord::getUsages() const {
+const std::vector<ServiceItem>& MedicalRecord::getUsages() const {
     return usages_;
 }
 
