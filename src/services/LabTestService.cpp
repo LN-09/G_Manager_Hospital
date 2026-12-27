@@ -1,20 +1,21 @@
 #include "services/LabTestService.h"
 #include <iostream>
+#include <stdexcept>
 
-LabTestService::LabTestService(const std::string& id, const std::string& name, double basePrice, double materialFee)
-    : MedicalService(id, name, basePrice), materialFee_(materialFee) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+LabTestService::LabTestService(const std::string& id, const std::string& name, long long basePrice, int testCount)
+    : MedicalService(id, name, basePrice), testCount_(testCount) {
+    if (testCount <= 0 || testCount > 1000)
+        throw std::invalid_argument("So chi so phai tu 1 den 1000");
 }
 
-double LabTestService::calculateCost(int quantity) const {
-    // TODO: basePrice * quantity + materialFee
-    return 0.0;
+long long LabTestService::calculateCost(int quantity) const {
+    if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
+    return getBasePrice() * testCount_ * quantity;
 }
 
-std::string LabTestService::getType() const {
-    return "LabTest";
-}
+std::string LabTestService::getType() const { return "LabTest"; }
 
 void LabTestService::printInfo() const {
-    // TODO
+    MedicalService::printInfo();
+    std::cout << " | So chi so: " << testCount_ << "\n";
 }
