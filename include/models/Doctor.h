@@ -1,20 +1,26 @@
+#pragma once
 #include <string>
-#include <iostream>
+#include "Person.h"
 
-using namespace std;
-
-class Doctor{
+class Doctor : public Person{
     private:
-        int id;
-        string fullName;
-        string specialty; //chuyên khoa
-        string phone;
-        bool active = 1;
-    public:
-        Doctor (string fullName, string specialty, string phone);
-        ~Doctor();
+        std::string specialty_; // chuyên khoa
+        bool active_;
 
+    public:
+        Doctor(const std::string &id,
+            const std::string &name,
+            const std::string &specialty,
+            const std::string &phone,
+            bool active = 1);
+        const std::string &getSpecialty() const;
         bool isActive() const;
-        Doctor updateInformation(string fullName, string specialty, string phone);
+
+        bool setSpecialty(const std::string &specialty);
         void setActive(bool active);
+
+        bool updateInformation(const std::string &name,
+                            const std::string &phone,
+                            const std::string &specialty);
+        void printInfo() const override;
 };
