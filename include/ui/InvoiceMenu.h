@@ -1,5 +1,4 @@
 #pragma once
-// Menu hóa đơn và thanh toán
-#include "managers/InvoiceManager.h"
+#include "managers/BillingManager.h"
 
-void invoiceMenu(InvoiceManager& manager);
+void invoiceMenu(BillingManager& billing, const MedicalRecordManager& records);

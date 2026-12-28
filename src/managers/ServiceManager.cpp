@@ -16,6 +16,12 @@ std::string ServiceManager::nextId() const {
     return (next < 10 ? "DV0" : "DV") + std::to_string(next);
 }
 
+std::vector<const MedicalService*> ServiceManager::listServices() const {
+    std::vector<const MedicalService*> result;
+    for (const auto& service : services_) result.push_back(service.get());
+    return result;
+}
+
 bool ServiceManager::add(std::unique_ptr<MedicalService> service) {
     if (!service || findById(service->getId())) return false;
     services_.push_back(std::move(service));

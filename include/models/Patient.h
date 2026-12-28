@@ -1,20 +1,26 @@
+#pragma once
 #include <string>
-#include <iostream>
-using namespace std;
 
 class Patient{
     private:
         int id;
-        string fullName;
-        string birthDate;
-        string gender;
-        string address;
-        string phone;
+        std::string fullName;
+        std::string birthDate;
+        std::string gender;
+        std::string address;
+        std::string phone;
     public:
-        Patient(string fullName, string birthDate, string gender, string address, string phone);
+        Patient(std::string fullName, std::string birthDate, std::string gender,
+                std::string address, std::string phone);
+        Patient(int id, const std::string& fullName, const std::string& birthDate,
+                const std::string& gender, const std::string& address, const std::string& phone);
+        int getId() const;
+        const std::string& getFullName() const;
+        const std::string& getPhone() const;
         ~Patient();
-        void updateInformation(string fullName, string birthDate, string gender, string address, string phone);
+        void updateInformation(std::string fullName, std::string birthDate, std::string gender,
+                               std::string address, std::string phone);
         void displayInformation() const;
         void ListPatient() const;
-        friend Patient* findPatientByKeyWord(const string& keyword);
-};  
+        friend Patient* findPatientByKeyWord(const std::string& keyword);
+};
