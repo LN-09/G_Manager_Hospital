@@ -9,13 +9,31 @@ private:
     std::vector<Patient> patients_;
     int nextId;
 public:
+
     PatientManager();
     // Đăng ký bệnh nhân
-    void addPatient();
+    void addPatient(
+        std::string fullName,
+        std::string birthDate,
+        std::string gender,
+        std::string address,
+        std::string phone
+    );
     // Hiển thị danh sách bệnh nhân
-    void listPatients() const;
+    // void listPatients() const;
     // Tìm bệnh nhân
-    Patient* findPatientByKeyWord(const std::string& keyword);
+    std::vector<Patient*> findPatientsByKeyWord(
+        const std::string& keyword
+    );
     // Cập nhật thông tin bệnh nhân
-    bool updatePatient(int id);
+    bool updatePatient(
+        int id,
+        std::string fullName,
+        std::string birthDate,
+        std::string gender,
+        std::string address,
+        std::string phone
+    );
+
+    const std::vector<Patient>& getPatients() const;
 };
