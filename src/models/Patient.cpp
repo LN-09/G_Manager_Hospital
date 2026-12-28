@@ -166,10 +166,8 @@ bool Patient::isValidBirthDate(const std::string& birthDate) const {
     if (year <= 0 || month < 1 || month > 12) {
         return false;
     }
-
     // Xác định số ngày trong tháng
     int maxDay;
-
     if (month == 2) {
         maxDay = 29;
     }
@@ -180,12 +178,10 @@ bool Patient::isValidBirthDate(const std::string& birthDate) const {
     else {
         maxDay = 31;
     }
-
     // Kiểm tra ngày
     if (day < 1 || day > maxDay) {
         return false;
     }
-
     return true;
 }
 
