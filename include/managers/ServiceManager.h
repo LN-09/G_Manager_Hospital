@@ -27,6 +27,7 @@ private:
 
 public:
     std::string nextId() const;
+    std::vector<const MedicalService*> listServices() const;
     bool add(std::unique_ptr<MedicalService> service);
     MedicalService* findById(const std::string& id);
     bool updatePrice(const std::string& id, long long price);

@@ -11,8 +11,8 @@ int main() {
     PatientManager patients;
     DoctorManager doctors;
     ServiceManager catalog;
-    RecordManager records(patients, doctors, catalog);
-    InvoiceManager invoices(records);
+    MedicalRecordManager records(patients, doctors, catalog);
+    BillingManager billing(records);
     loadSampleData(patients, doctors, catalog);
 
     std::string choice;
@@ -23,8 +23,8 @@ int main() {
         if (choice == "1") patientMenu(patients);
         else if (choice == "2") doctorMenu(doctors);
         else if (choice == "3") serviceMenu(catalog);
-        else if (choice == "4") recordMenu(records);
-        else if (choice == "5") invoiceMenu(invoices);
+        else if (choice == "4") recordMenu(records, billing, patients);
+        else if (choice == "5") invoiceMenu(billing, records);
         else std::cout << "Lua chon khong hop le\n";
     }
     return 0;

@@ -1,36 +1,28 @@
+#pragma once
 #include <string>
-#include <vector>
-#include <iostream>
-using namespace std;
 
 class Patient{
     private:
         int id;
-        string fullName;
-        string birthDate;
-        string gender;
-        string address;
-        string phone;
+        std::string fullName;
+        std::string birthDate;
+        std::string gender;
+        std::string address;
+        std::string phone;
     public:
-        Patient(string fullName, string birthDate, string gender, string address, string phone);
-        ~Patient();
-
-        // Setter ID
-        void setId(int id);
-
-        // Getter
+        Patient(std::string fullName, std::string birthDate, std::string gender,
+                std::string address, std::string phone);
+        Patient(int id, const std::string& fullName, const std::string& birthDate,
+                const std::string& gender, const std::string& address, const std::string& phone);
         int getId() const;
-        std::string getFullName() const;
-        std::string getBirthDate() const;
-        std::string getGender() const;
-        std::string getAddress() const;
-        std::string getPhone() const;
-
-        void updateInformation(string fullName, string birthDate, string gender, string address, string phone);
-        // Bệnh nhân tự đăng ký
+        const std::string& getFullName() const;
+        const std::string& getBirthDate() const;
+        const std::string& getGender() const;
+        const std::string& getAddress() const;
+        const std::string& getPhone() const;
+        ~Patient();
+        void updateInformation(std::string fullName, std::string birthDate, std::string gender,
+                               std::string address, std::string phone);
         void registerPatient();
         void displayInformation() const;
-        // void ListPatient() const;
-        // friend Patient* findPatientByKeyWord(const std::vector<Patient>& patients,
-        // const std::string& keyword); chuyển sang patientmanager
-};  
+};

@@ -10,12 +10,12 @@ private:
     int nextId;
 public:
     PatientManager();
-    // Đăng ký bệnh nhân
     void addPatient();
-    // Hiển thị danh sách bệnh nhân
+    int addPatient(const std::string& fullName, const std::string& birthDate,
+                   const std::string& gender, const std::string& address, const std::string& phone);
+    const Patient* findById(int id) const;
+    const std::vector<Patient>& getAll() const;
     void listPatients() const;
-    // Tìm bệnh nhân
     Patient* findPatientByKeyWord(const std::string& keyword);
-    // Cập nhật thông tin bệnh nhân
     bool updatePatient(int id);
 };

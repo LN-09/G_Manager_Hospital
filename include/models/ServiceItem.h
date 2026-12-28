@@ -1,18 +1,18 @@
 #pragma once
-// Một dòng dịch vụ đã dùng; chốt giá tại thời điểm ghi nhận
 #include <string>
 
 class ServiceItem {
 private:
-    std::string serviceId;
+    int serviceId;
     std::string serviceName;
+    long long unitCost;
     int quantity;
-    double unitCost;
 
 public:
-    ServiceItem(const std::string& serviceId, const std::string& serviceName, int quantity, double cost);
-    const std::string& getServiceId() const;
+    ServiceItem(int serviceId, const std::string& serviceName, long long unitCost, int quantity);
+    int getServiceId() const;
     const std::string& getServiceName() const;
+    long long getUnitCost() const;
     int getQuantity() const;
-    double getCost() const;
+    long long calculateSubtotal() const;
 };

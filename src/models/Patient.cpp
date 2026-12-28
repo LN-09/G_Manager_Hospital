@@ -1,47 +1,23 @@
 #include "models/Patient.h"
+#include <iostream>
 
-// Constructor (hàm tạo)
-Patient::Patient(
-    std::string fullName,
-    std::string birthDate,
-    std::string gender,
-    std::string address,
-    std::string phone
-) {
-    this->id = 0;
-    this->fullName = fullName;
-    this->birthDate = birthDate;
-    this->gender = gender;
-    this->address = address;
-    this->phone = phone;
-}
+Patient::Patient(std::string fullName, std::string birthDate, std::string gender,
+                 std::string address, std::string phone)
+    : Patient(0, fullName, birthDate, gender, address, phone) {}
 
+Patient::Patient(int id, const std::string& fullName, const std::string& birthDate,
+                 const std::string& gender, const std::string& address, const std::string& phone)
+    : id(id), fullName(fullName), birthDate(birthDate), gender(gender), address(address), phone(phone) {}
 
-// Destructor
-Patient::~Patient() {
-}
+int Patient::getId() const { return id; }
+const std::string& Patient::getFullName() const { return fullName; }
+const std::string& Patient::getPhone() const { return phone; }
+const std::string& Patient::getBirthDate() const { return birthDate; }
+const std::string& Patient::getGender() const { return gender; }
+const std::string& Patient::getAddress() const { return address; }
 
-// Getter
-int Patient::getId() const {
-    return id;
-}
-std::string Patient::getFullName() const {
-    return fullName;
-}
-std::string Patient::getBirthDate() const {
-    return birthDate;
-}
-std::string Patient::getGender() const {
-    return gender;
-}
-std::string Patient::getAddress() const {
-    return address;
-}
-std::string Patient::getPhone() const {
-    return phone;
-}
+Patient::~Patient() = default;
 
-// Cập nhật bệnh nhân
 void Patient::updateInformation(
     std::string fullName,
     std::string birthDate,
@@ -68,41 +44,15 @@ void Patient::displayInformation() const {
     std::cout << "=========================================\n";
 }
 
-// Hiển thị thông tin bệnh nhân
-// void Patient::ListPatient() const {
-//     displayInformation();
-// }
-
-// Bệnh nhân tự đăng ký
 void Patient::registerPatient() {
-    std::cout << "\n========== DANG KY BENH NHAN ==========\n";
     std::cout << "Nhap ho ten: ";
     std::getline(std::cin, fullName);
-    std::cout << "Nhap ngay sinh (dd/mm/yyyy): ";
+    std::cout << "Nhap ngay sinh (YYYY-MM-DD): ";
     std::getline(std::cin, birthDate);
-    std::cout << "Nhap gioi tinh: ";
+    std::cout << "Nhap gioi tinh (Nam/Nu/Khac): ";
     std::getline(std::cin, gender);
     std::cout << "Nhap dia chi: ";
     std::getline(std::cin, address);
     std::cout << "Nhap so dien thoai: ";
     std::getline(std::cin, phone);
-    std::cout << "\nDang ky thong tin thanh cong!\n";
 }
-
-// Tìm bệnh nhân theo từ khóa chuyển sang patientmanager.cpp
-// Patient* findPatientByKeyWord(
-//     const std::vector<Patient>& patients,
-//     const std::string& keyword
-// ) {
-//     for (int i = 0; i < static_cast<int>(patients.size()); i++) {
-
-//         if (std::to_string(patients[i].id).find(keyword) != std::string::npos ||
-//             patients[i].fullName.find(keyword) != std::string::npos ||
-//             patients[i].phone.find(keyword) != std::string::npos) {
-
-//             return const_cast<Patient*>(&patients[i]);
-//         }
-//     }
-
-//     return nullptr;
-// }

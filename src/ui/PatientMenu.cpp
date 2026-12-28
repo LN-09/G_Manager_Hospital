@@ -1,4 +1,5 @@
 #include "ui/PatientMenu.h"
+#include "ui/ClinicConsole.h"
 #include <iostream>
 #include <string>
 
@@ -18,60 +19,34 @@ void patientMenu(PatientManager& manager) {
         std::cout << "========================================\n";
         std::cout << "Nhap lua chon: ";
 
-        if (!std::getline(std::cin, choice)){
-            break;
-        }
-        if(choice == "1"){
-            //đăng ký bệnh nhânn
+        if (!std::getline(std::cin, choice)) break;
+
+        if (choice == "1") {
             manager.addPatient();
-        }
-        if(choice == "2"){
-            //hiện danh sách bệnh nhân
+        } else if (choice == "2") {
             manager.listPatients();
-        }
-        if(choice == "3"){
-            //tìm kiếm bệnh nhân
-            std::string keyword;
-
-            std::cout<< "\nNhap ID, ho ten hoac so dien thoai: ";
-            std::getline(std::cin, keyword);
-
-            Patient* patient = manager.findPatientByKeyWord(keyword);
-
-            if(patient != nullptr){
-                patient ->displayInformation();
-            }
-            else{
+        } else if (choice == "3") {
+            const std::string keyword = clinicConsole::readLine("\nNhap ID, ho ten hoac so dien thoai: ");
+            if (!std::cin) break;
+            const Patient* patient = manager.findPatientByKeyWord(keyword);
+            if (patient) {
+                patient->displayInformation();
+            } else {
                 std::cout << "\nKhong tim thay benh nhan\n";
             }
-        }
-        else if (choice == "4")
-        {
-            /* code */
-            // Cập nhật thông tin bệnh nhân
-            std::string idInput;
-
-            std::cout << "\nNhap ID benh nhan can cap nhat: ";
-            std::getline(std::cin, idInput);
-
-            try {
-                int id = std::stoi(idInput);
+        } else if (choice == "4") {
+            const int id = clinicConsole::readNumber("\nNhap ID benh nhan can cap nhat: ");
+            if (!std::cin) break;
+            if (id > 0) {
                 manager.updatePatient(id);
-            }
-            catch (...) {
+            } else {
                 std::cout << "\nID khong hop le!\n";
             }
-            
-        }
-        else if (choice == "0") {
+        } else if (choice == "0") {
             std::cout << "\nDang quay lai menu chinh...\n";
             break;
-        }
-        else {
+        } else {
             std::cout << "\nLua chon khong hop le! Vui long chon lai.\n";
         }
     }
-        
-    
-
 }

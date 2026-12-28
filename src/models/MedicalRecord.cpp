@@ -1,66 +1,91 @@
 #include "models/MedicalRecord.h"
-#include <iostream>
+#include "services/MedicalService.h"
+#include <limits>
+#include <stdexcept>
 
-MedicalRecord::MedicalRecord(const std::string& id, const std::string& patientId, const std::string& doctorId, const std::string& reason)
-    : id_(id), patientId_(patientId), doctorId_(doctorId), reason_(reason), status_(RecordStatus::Open) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+namespace {
+bool isBlank(const std::string& text) {
+    return text.find_first_not_of(" \t\r\n") == std::string::npos;
+}
 }
 
-const std::string& MedicalRecord::getId() const {
-    return id_;
+MedicalRecord::MedicalRecord(int id, int patientId, int doctorId, const std::string& createdAt,
+                             const std::string& reason)
+    : id(id), patientId(patientId), doctorId(doctorId), createdAt(createdAt), reason(reason) {
+    if (id <= 0 || patientId <= 0 || doctorId <= 0 || isBlank(createdAt) || isBlank(reason)) {
+        throw std::invalid_argument("Thong tin phieu kham khong hop le");
+    }
 }
 
-const std::string& MedicalRecord::getPatientId() const {
-    return patientId_;
+int MedicalRecord::getId() const { return id; }
+int MedicalRecord::getPatientId() const { return patientId; }
+int MedicalRecord::getDoctorId() const { return doctorId; }
+const std::string& MedicalRecord::getCreatedAt() const { return createdAt; }
+const std::string& MedicalRecord::getReason() const { return reason; }
+const std::string& MedicalRecord::getDiagnosis() const { return diagnosis; }
+RecordStatus MedicalRecord::getStatus() const { return status; }
+const std::vector<ServiceItem>& MedicalRecord::getItems() const { return items; }
+
+bool MedicalRecord::updateReception(int patientId, int doctorId, const std::string& reason) {
+    if (status != RecordStatus::REGISTERED || patientId <= 0 || doctorId <= 0 || isBlank(reason)) {
+        return false;
+    }
+    this->reason = reason;
+    this->patientId = patientId;
+    this->doctorId = doctorId;
+    return true;
 }
 
-const std::string& MedicalRecord::getDoctorId() const {
-    return doctorId_;
+bool MedicalRecord::addService(int serviceId, const MedicalService& service, int quantity) {
+    if (status != RecordStatus::REGISTERED || !service.isAvailable()) return false;
+
+    // Danh m?c hi?n nh?n s? l??ng. L?y gi? m?t l?n r?i ch?t v?o d?ng d?ch v?.
+    try {
+        ServiceItem item(serviceId, service.getName(), service.calculateCost(1), quantity);
+        if (item.calculateSubtotal() > std::numeric_limits<long long>::max() - calculateTotal()) {
+            return false;
+        }
+        items.push_back(item);
+        return true;
+    } catch (const std::invalid_argument&) {
+        return false;
+    }
 }
 
-RecordStatus MedicalRecord::getStatus() const {
-    return status_;
+bool MedicalRecord::removeService(int lineNumber) {
+    if (status != RecordStatus::REGISTERED || lineNumber <= 0 ||
+        static_cast<std::size_t>(lineNumber) > items.size()) {
+        return false;
+    }
+    items.erase(items.begin() + (lineNumber - 1));
+    return true;
 }
 
-const std::vector<ServiceItem>& MedicalRecord::getUsages() const {
-    return usages_;
+long long MedicalRecord::calculateTotal() const {
+    long long total = 0;
+    for (const ServiceItem& item : items) total += item.calculateSubtotal();
+    return total;
 }
 
-bool MedicalRecord::setDiagnosis(const std::string& diagnosis) {
-    // TODO
-    return false;
+void MedicalRecord::markPendingPayment() { status = RecordStatus::PENDING_PAYMENT; }
+void MedicalRecord::markPaid() { status = RecordStatus::PAID_WAITING; }
+void MedicalRecord::cancelPendingPayment() { status = RecordStatus::CANCELLED; }
+
+bool MedicalRecord::startExamination() {
+    if (status != RecordStatus::PAID_WAITING) return false;
+    status = RecordStatus::EXAMINING;
+    return true;
 }
 
-bool MedicalRecord::addService(const MedicalService& service, int quantity) {
-    // TODO
-    return false;
-}
-
-bool MedicalRecord::removeService(const std::string& serviceId) {
-    // TODO
-    return false;
-}
-
-double MedicalRecord::calculateTotal() const {
-    // TODO
-    return 0.0;
-}
-
-bool MedicalRecord::complete() {
-    // TODO
-    return false;
+bool MedicalRecord::completeExamination(const std::string& diagnosis) {
+    if (status != RecordStatus::EXAMINING || items.empty() || isBlank(diagnosis)) return false;
+    this->diagnosis = diagnosis;
+    status = RecordStatus::COMPLETED;
+    return true;
 }
 
 bool MedicalRecord::cancel() {
-    // TODO
-    return false;
-}
-
-bool MedicalRecord::markPaid() {
-    // TODO
-    return false;
-}
-
-void MedicalRecord::printDetail() const {
-    // TODO
+    if (status != RecordStatus::REGISTERED) return false;
+    status = RecordStatus::CANCELLED;
+    return true;
 }

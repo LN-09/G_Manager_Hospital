@@ -1,5 +1,4 @@
 #pragma once
-// Menu tiếp nhận và phiếu khám
-#include "managers/RecordManager.h"
+#include "managers/BillingManager.h"
 
-void recordMenu(RecordManager& manager);
+void recordMenu(MedicalRecordManager& records, BillingManager& billing, PatientManager& patients);
