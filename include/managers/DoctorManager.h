@@ -1,10 +1,11 @@
 #pragma once
 // Danh sách bác sĩ: thêm, sửa, tìm, đổi trạng thái
+#include <string>
 #include <vector>
 #include "models/Doctor.h"
 
 class DoctorManager{
-    private:
+private:
     std::vector<Doctor> doctors_;
     int nextId_ = 1;
 
