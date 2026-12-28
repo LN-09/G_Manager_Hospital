@@ -1,36 +1,53 @@
 #pragma once
-// Phiếu khám: chứa danh sách ServiceUsage (Composition)
 #include <string>
 #include <vector>
-#include "models/ServiceUsage.h"
-#include "services/MedicalService.h"
+#include "models/ServiceItem.h"
 
-// Open -> Completed -> Paid; chỉ hủy được khi chưa thanh toán
-enum class RecordStatus { Open, Completed, Paid, Cancelled };
+class MedicalService;
+
+enum class RecordStatus {
+    REGISTERED,
+    PENDING_PAYMENT,
+    PAID_WAITING,
+    EXAMINING,
+    COMPLETED,
+    CANCELLED
+};
 
 class MedicalRecord {
 private:
-    std::string id_;
-    std::string patientId_;
-    std::string doctorId_;
-    std::string reason_;
-    std::string diagnosis_;
-    std::vector<ServiceUsage> usages_;
-    RecordStatus status_;
+    int id;
+    int patientId;
+    int doctorId;
+    std::string createdAt;
+    std::string reason;
+    std::string diagnosis;
+    RecordStatus status = RecordStatus::REGISTERED;
+    std::vector<ServiceItem> items;
+
+    // Ch? BillingManager ???c chuy?n tr?ng th?i khi h?a ??n thay ??i.
+    friend class BillingManager;
+    void markPendingPayment();
+    void markPaid();
+    void cancelPendingPayment();
 
 public:
-    MedicalRecord(const std::string& id, const std::string& patientId, const std::string& doctorId, const std::string& reason);
-    const std::string& getId() const;
-    const std::string& getPatientId() const;
-    const std::string& getDoctorId() const;
+    MedicalRecord(int id, int patientId, int doctorId, const std::string& createdAt,
+                  const std::string& reason);
+    int getId() const;
+    int getPatientId() const;
+    int getDoctorId() const;
+    const std::string& getCreatedAt() const;
+    const std::string& getReason() const;
+    const std::string& getDiagnosis() const;
     RecordStatus getStatus() const;
-    const std::vector<ServiceUsage>& getUsages() const;
-    bool setDiagnosis(const std::string& diagnosis);
-    bool addService(const MedicalService& service, int quantity);
-    bool removeService(const std::string& serviceId);
-    double calculateTotal() const;
-    bool complete();
+    const std::vector<ServiceItem>& getItems() const;
+
+    bool updateReception(int patientId, int doctorId, const std::string& reason);
+    bool addService(int serviceId, const MedicalService& service, int quantity);
+    bool removeService(int lineNumber);
+    long long calculateTotal() const;
+    bool startExamination();
+    bool completeExamination(const std::string& diagnosis);
     bool cancel();
-    bool markPaid();
-    void printDetail() const;
 };

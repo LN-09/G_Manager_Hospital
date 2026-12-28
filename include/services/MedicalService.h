@@ -1,25 +1,32 @@
 #pragma once
-// Lớp trừu tượng: dịch vụ y tế (trọng tâm đa hình)
 #include <string>
 
+// Lop cha truu tuong cua moi dich vu y te
 class MedicalService {
 private:
-    std::string id_;
-    std::string name_;
-    double basePrice_;
-    bool available_;
+    int id;
+    std::string name;
+    long long basePrice;
+    bool active;
+
+protected:
+    virtual bool isValidExtra(long long value) const = 0;
+    virtual void setExtra(long long value) = 0;
 
 public:
-    MedicalService(const std::string& id, const std::string& name, double basePrice);
-    const std::string& getId() const;
+    static constexpr long long MAX_MONEY = 1000000000LL;
+
+    MedicalService(int id, const std::string& name, long long basePrice);
+    virtual ~MedicalService() = default;
+
+    int getId() const;
     const std::string& getName() const;
-    double getBasePrice() const;
-    bool isAvailable() const;
-    bool setName(const std::string& name);
-    bool setBasePrice(double price);
-    void discontinue();
-    virtual double calculateCost(int quantity) const = 0;
+    long long getBasePrice() const;
+    bool isActive() const;
+    void setActive(bool active);
+    bool updateInformation(const std::string& name, long long basePrice, long long extra);
+
+    virtual long long calculateCost() const = 0;
     virtual std::string getType() const = 0;
     virtual void printInfo() const;
-    virtual ~MedicalService() = default;
 };

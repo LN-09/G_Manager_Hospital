@@ -1,38 +1,36 @@
 #include "services/MedicalService.h"
-#include <cmath>
-#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 
-MedicalService::MedicalService(const std::string& id, const std::string& name, double basePrice)
-    : id_(id), name_(name), basePrice_(basePrice), available_(true) {
-    if (id.find_first_not_of(" \t") == std::string::npos)
-        throw std::invalid_argument("Ma dich vu khong duoc rong");
-    if (!setName(name)) throw std::invalid_argument("Ten dich vu khong duoc rong");
-    if (!setBasePrice(basePrice)) throw std::invalid_argument("Don gia phai lon hon 0");
+namespace {
+bool isBlank(const std::string& s) { return s.find_first_not_of(" \t") == std::string::npos; }
+bool isValidPrice(long long p) { return p > 0 && p <= MedicalService::MAX_MONEY; }
 }
 
-const std::string& MedicalService::getId() const { return id_; }
-const std::string& MedicalService::getName() const { return name_; }
-double MedicalService::getBasePrice() const { return basePrice_; }
-bool MedicalService::isAvailable() const { return available_; }
+MedicalService::MedicalService(int id, const std::string& name, long long basePrice)
+    : id(id), name(name), basePrice(basePrice), active(true) {
+    if (id <= 0) throw std::invalid_argument("ID phai la so nguyen duong");
+    if (isBlank(name)) throw std::invalid_argument("Ten dich vu khong duoc rong");
+    if (!isValidPrice(basePrice)) throw std::invalid_argument("Don gia khong hop le");
+}
 
-bool MedicalService::setName(const std::string& name) {
-    if (name.find_first_not_of(" \t") == std::string::npos) return false;
-    name_ = name;
+int MedicalService::getId() const { return id; }
+const std::string& MedicalService::getName() const { return name; }
+long long MedicalService::getBasePrice() const { return basePrice; }
+bool MedicalService::isActive() const { return active; }
+void MedicalService::setActive(bool active) { this->active = active; }
+
+bool MedicalService::updateInformation(const std::string& name, long long basePrice, long long extra) {
+    // Kiem tra het roi moi gan, tranh cap nhat do dang
+    if (isBlank(name) || !isValidPrice(basePrice) || !isValidExtra(extra)) return false;
+    this->name = name;
+    this->basePrice = basePrice;
+    setExtra(extra);
     return true;
 }
-
-bool MedicalService::setBasePrice(double price) {
-    if (!std::isfinite(price) || price <= 0) return false;
-    basePrice_ = price;
-    return true;
-}
-
-void MedicalService::discontinue() { available_ = false; }
 
 void MedicalService::printInfo() const {
-    std::cout << id_ << " | " << name_ << " | " << getType() << " | Don gia: "
-              << std::fixed << std::setprecision(0) << basePrice_ << " | "
-              << (available_ ? "Dang cung cap" : "Ngung cung cap");
+    std::cout << id << " | " << name << " | " << getType() << " | Gia co ban: " << basePrice
+              << " | Thanh tien: " << calculateCost() << " | "
+              << (active ? "Dang cung cap" : "Ngung cung cap");
 }

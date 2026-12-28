@@ -1,22 +1,32 @@
 #pragma once
-// Hóa đơn lập từ phiếu khám đã hoàn tất
 #include <string>
-#include <vector>
-#include "models/ServiceUsage.h"
+
+enum class InvoiceStatus {
+    PENDING,
+    PAID,
+    CANCELLED
+};
 
 class Invoice {
 private:
-    std::string id_;
-    std::string recordId_;
-    std::vector<ServiceUsage> lines_;
-    bool paid_;
+    int id;
+    int medicalRecordId;
+    std::string createdAt;
+    long long totalAmount;
+    std::string paidAt;
+    InvoiceStatus status = InvoiceStatus::PENDING;
+
+    friend class BillingManager;
+    void markPaid(const std::string& time);
+    void cancel();
 
 public:
-    Invoice(const std::string& id, const std::string& recordId, const std::vector<ServiceUsage>& lines);
-    const std::string& getId() const;
-    const std::string& getRecordId() const;
+    Invoice(int id, int medicalRecordId, const std::string& createdAt, long long totalAmount);
+    int getId() const;
+    int getMedicalRecordId() const;
+    const std::string& getCreatedAt() const;
+    long long getTotalAmount() const;
+    const std::string& getPaidAt() const;
+    InvoiceStatus getStatus() const;
     bool isPaid() const;
-    double getTotal() const;
-    bool confirmPayment();
-    void print() const;
 };

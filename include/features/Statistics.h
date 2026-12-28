@@ -1,8 +1,8 @@
 #pragma once
 // Mở rộng: thống kê doanh thu
-#include "managers/InvoiceManager.h"
+#include "managers/BillingManager.h"
 
 class Statistics {
 public:
-    double totalRevenue(const InvoiceManager& invoices) const;
+    double totalRevenue(const BillingManager& invoices) const;
 };

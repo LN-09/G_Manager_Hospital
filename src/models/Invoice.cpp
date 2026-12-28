@@ -1,33 +1,27 @@
 #include "models/Invoice.h"
-#include <iostream>
+#include <stdexcept>
 
-Invoice::Invoice(const std::string& id, const std::string& recordId, const std::vector<ServiceUsage>& lines)
-    : id_(id), recordId_(recordId), lines_(lines), paid_(false) {
-    // TODO: kiểm tra dữ liệu (YC1), sai thì throw std::invalid_argument
+Invoice::Invoice(int id, int medicalRecordId, const std::string& createdAt, long long totalAmount)
+    : id(id), medicalRecordId(medicalRecordId), createdAt(createdAt), totalAmount(totalAmount) {
+    if (id <= 0 || medicalRecordId <= 0 || createdAt.find_first_not_of(" \t\r\n") == std::string::npos ||
+        totalAmount <= 0) {
+        throw std::invalid_argument("Thong tin hoa don khong hop le");
+    }
 }
 
-const std::string& Invoice::getId() const {
-    return id_;
+int Invoice::getId() const { return id; }
+int Invoice::getMedicalRecordId() const { return medicalRecordId; }
+const std::string& Invoice::getCreatedAt() const { return createdAt; }
+long long Invoice::getTotalAmount() const { return totalAmount; }
+const std::string& Invoice::getPaidAt() const { return paidAt; }
+InvoiceStatus Invoice::getStatus() const { return status; }
+bool Invoice::isPaid() const { return status == InvoiceStatus::PAID; }
+
+void Invoice::markPaid(const std::string& time) {
+    paidAt = time;
+    status = InvoiceStatus::PAID;
 }
 
-const std::string& Invoice::getRecordId() const {
-    return recordId_;
-}
-
-bool Invoice::isPaid() const {
-    return paid_;
-}
-
-double Invoice::getTotal() const {
-    // TODO
-    return 0.0;
-}
-
-bool Invoice::confirmPayment() {
-    // TODO
-    return false;
-}
-
-void Invoice::print() const {
-    // TODO
+void Invoice::cancel() {
+    status = InvoiceStatus::CANCELLED;
 }

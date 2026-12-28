@@ -35,7 +35,7 @@ classDiagram
     class Invoice["Invoice (Hóa đơn)"]
 
     class Patient {
-        -string id
+        -int id
         -string fullName
         -string birthDate
         -string gender
@@ -44,7 +44,7 @@ classDiagram
         +updateInformation()
     }
     class Doctor {
-        -string id
+        -int id
         -string fullName
         -string specialty
         -string phone
@@ -55,7 +55,7 @@ classDiagram
     }
     class MedicalService {
         <<abstract>>
-        -string id
+        -int id
         -string name
         -long long basePrice
         -bool active
@@ -77,9 +77,9 @@ classDiagram
         +calculateCost() long long
     }
     class MedicalRecord {
-        -string id
-        -string patientId
-        -string doctorId
+        -int id
+        -int patientId
+        -int doctorId
         -string createdAt
         -string reason
         -string diagnosis
@@ -93,15 +93,15 @@ classDiagram
         +cancel()
     }
     class ServiceItem {
-        -string serviceId
+        -int serviceId
         -string serviceName
         -long long unitCost
         -int quantity
         +calculateSubtotal() long long
     }
     class Invoice {
-        -string id
-        -string medicalRecordId
+        -int id
+        -int medicalRecordId
         -string createdAt
         -long long totalAmount
         -string paidAt
@@ -132,7 +132,7 @@ Sơ đồ biểu diễn thuộc tính và phương thức chính, không liệt 
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `id` | string | Mã bệnh nhân duy nhất, ví dụ BN001. |
+| `id` | int | ID bệnh nhân duy nhất, số nguyên dương tự tăng, ví dụ 1, 2, 3. |
 | `fullName` | string | Họ và tên. |
 | `birthDate` | string | Ngày sinh, thống nhất YYYY-MM-DD. |
 | `gender` | string | Giới tính theo danh mục lựa chọn. |
@@ -141,7 +141,7 @@ Sơ đồ biểu diễn thuộc tính và phương thức chính, không liệt 
 
 Phương thức: constructor hợp lệ, các getter chỉ đọc, `updateInformation(...)` cập nhật dữ liệu sau khi kiểm tra.
 
-Quy tắc: mã không rỗng và không trùng; tên không rỗng; ngày sinh hợp lệ, không ở tương lai; số điện thoại đúng định dạng đã thống nhất. Mã không được đổi sau khi tạo. Không xóa hồ sơ có lịch sử khám; chức năng xóa không thuộc MVP.
+Quy tắc: ID là số nguyên dương do PatientManager tự cấp, không trùng; tên không rỗng; ngày sinh hợp lệ, không ở tương lai; số điện thoại đúng định dạng đã thống nhất. Mã không được đổi sau khi tạo. Không xóa hồ sơ có lịch sử khám; chức năng xóa không thuộc MVP.
 
 **Quan hệ:** một Patient (Bệnh nhân) liên kết 0 hoặc nhiều MedicalRecord (Phiếu khám). Không cần lưu danh sách phiếu khám trùng lặp trong Patient; có thể truy vấn theo patientId từ lớp quản lý phiếu khám.
 
@@ -151,7 +151,7 @@ Quy tắc: mã không rỗng và không trùng; tên không rỗng; ngày sinh h
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `id` | string | Mã bác sĩ duy nhất, ví dụ BS001. |
+| `id` | int | ID bác sĩ duy nhất, số nguyên dương tự tăng. |
 | `fullName` | string | Họ và tên. |
 | `specialty` | string | Chuyên khoa, ví dụ Nội tổng quát. |
 | `phone` | string | Số điện thoại. |
@@ -159,7 +159,7 @@ Quy tắc: mã không rỗng và không trùng; tên không rỗng; ngày sinh h
 
 Phương thức: constructor, getter, `updateInformation(...)`, `setActive(bool)`, `isActive() const`.
 
-Quy tắc: mã duy nhất, tên và chuyên khoa hợp lệ; bác sĩ ngừng hoạt động không được chọn cho lượt khám mới, nhưng vẫn xuất hiện trong lịch sử. Không xóa bác sĩ có phiếu khám liên quan.
+Quy tắc: ID là số nguyên dương duy nhất do DoctorManager tự cấp; tên và chuyên khoa hợp lệ; bác sĩ ngừng hoạt động không được chọn cho lượt khám mới, nhưng vẫn xuất hiện trong lịch sử. Không xóa bác sĩ có phiếu khám liên quan.
 
 **Quan hệ:** một Doctor (Bác sĩ) phụ trách 0 hoặc nhiều MedicalRecord (Phiếu khám). MVP không quản lý lịch làm việc hoặc kiểm tra trùng lịch.
 
@@ -169,7 +169,7 @@ Quy tắc: mã duy nhất, tên và chuyên khoa hợp lệ; bác sĩ ngừng ho
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `id` | string | Mã dịch vụ duy nhất. |
+| `id` | int | ID dịch vụ duy nhất, số nguyên dương tự tăng (dùng chung cho cả ba loại dịch vụ). |
 | `name` | string | Tên dịch vụ cụ thể. |
 | `basePrice` | long long | Giá cơ bản hoặc đơn giá mỗi chỉ số (tùy lớp con), tính bằng đồng. |
 | `active` | bool | Cho phép chọn dịch vụ mới hay không. |
@@ -211,9 +211,9 @@ Ghi đè `calculateCost() const override`.
 
 | Mã | Dịch vụ | Giá cơ bản | Phụ phí | Tổng (đồng) |
 |---|---|---:|---:|---:|
-| DV001 | Khám tổng quát | 150.000 | 0 | 150.000 |
-| DV002 | Khám tim mạch | 150.000 | 100.000 | 250.000 |
-| DV003 | Khám da liễu | 150.000 | 50.000 | 200.000 |
+| 1 | Khám tổng quát | 150.000 | 0 | 150.000 |
+| 2 | Khám tim mạch | 150.000 | 100.000 | 250.000 |
+| 3 | Khám da liễu | 150.000 | 50.000 | 200.000 |
 
 Chuyên khoa của bác sĩ và phụ phí của dịch vụ là hai dữ liệu khác nhau. Trong MVP, phụ phí cấu hình theo từng dịch vụ, không tự suy ra từ bác sĩ.
 
@@ -231,9 +231,9 @@ Ghi đè `calculateCost() const override`.
 
 | Mã | Dịch vụ | Đơn giá | Số chỉ số | Tổng (đồng) |
 |---|---|---:|---:|---:|
-| DV004 | Gói xét nghiệm máu | 30.000 | 5 | 150.000 |
-| DV005 | Gói chức năng gan | 50.000 | 3 | 150.000 |
-| DV006 | Gói chức năng thận | 40.000 | 4 | 160.000 |
+| 4 | Gói xét nghiệm máu | 30.000 | 5 | 150.000 |
+| 5 | Gói chức năng gan | 50.000 | 3 | 150.000 |
+| 6 | Gói chức năng thận | 40.000 | 4 | 160.000 |
 
 Số chỉ số xét nghiệm khác số lần sử dụng dịch vụ trong phiếu khám. Ví dụ một gói 5 chỉ số có giá 150.000 đồng; nếu ghi nhận hai gói, thành tiền là 300.000 đồng.
 
@@ -251,9 +251,9 @@ Ghi đè `calculateCost() const override`.
 
 | Mã | Dịch vụ | Giá cơ bản | Phụ phí | Tổng (đồng) |
 |---|---|---:|---:|---:|
-| DV007 | Siêu âm | 200.000 | 50.000 | 250.000 |
-| DV008 | Chụp X-quang | 250.000 | 50.000 | 300.000 |
-| DV009 | Chụp CT | 800.000 | 200.000 | 1.000.000 |
+| 7 | Siêu âm | 200.000 | 50.000 | 250.000 |
+| 8 | Chụp X-quang | 250.000 | 50.000 | 300.000 |
+| 9 | Chụp CT | 800.000 | 200.000 | 1.000.000 |
 
 Consultation và ImagingService đều dùng phép cộng, nhưng phụ phí có ý nghĩa nghiệp vụ khác nhau. LaboratoryTest sử dụng phép nhân, thể hiện rõ việc gọi những cách tính khác nhau qua cùng giao diện lớp cha.
 
@@ -265,9 +265,9 @@ Consultation và ImagingService đều dùng phép cộng, nhưng phụ phí có
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `id` | string | Mã phiếu khám PK001. |
-| `patientId` | string | Mã bệnh nhân đã tồn tại. |
-| `doctorId` | string | Mã bác sĩ được phân công. |
+| `id` | int | ID phiếu khám duy nhất, số nguyên dương tự tăng. |
+| `patientId` | int | ID bệnh nhân đã tồn tại (tham chiếu Patient.id). |
+| `doctorId` | int | ID bác sĩ được phân công (tham chiếu Doctor.id). |
 | `createdAt` | string | Thời điểm tiếp nhận. |
 | `reason` | string | Lý do khám do người dùng ghi nhận. |
 | `diagnosis` | string | Kết quả chẩn đoán, ban đầu rỗng; ghi nhận một lần khi hoàn tất khám. |
@@ -293,7 +293,7 @@ Phương thức nghiệp vụ:
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `serviceId` | string | Mã dịch vụ gốc. |
+| `serviceId` | int | ID dịch vụ gốc (tham chiếu MedicalService.id). |
 | `serviceName` | string | Tên tại thời điểm ghi nhận. |
 | `unitCost` | long long | Giá một lần sử dụng đã tính bằng hàm ảo. |
 | `quantity` | int | Số lần sử dụng dịch vụ. |
@@ -310,8 +310,8 @@ Khi ghi nhận dịch vụ, chương trình gọi calculateCost() của dịch v
 
 | Thuộc tính | Kiểu dự kiến | Ý nghĩa |
 |---|---|---|
-| `id` | string | Mã hóa đơn HD001. |
-| `medicalRecordId` | string | Mã phiếu khám được thanh toán. |
+| `id` | int | ID hóa đơn duy nhất, số nguyên dương tự tăng. |
+| `medicalRecordId` | int | ID phiếu khám được thanh toán (tham chiếu MedicalRecord.id). |
 | `createdAt` | string | Thời điểm lập hóa đơn. |
 | `totalAmount` | long long | Tổng tiền đã chốt. |
 | `paidAt` | string | Thời điểm thanh toán, ban đầu rỗng. |
@@ -384,6 +384,21 @@ classDiagram
     class MedicalService["MedicalService (Dịch vụ y tế)"]
     class MedicalRecord["MedicalRecord (Phiếu khám)"]
     class Invoice["Invoice (Hóa đơn)"]
+    class PatientManager {
+        -int nextId
+    }
+    class DoctorManager {
+        -int nextId
+    }
+    class ServiceManager {
+        -int nextId
+    }
+    class MedicalRecordManager {
+        -int nextId
+    }
+    class BillingManager {
+        -int nextId
+    }
     PatientManager "1" *-- "0..*" Patient
     DoctorManager "1" *-- "0..*" Doctor
     ServiceManager "1" *-- "0..*" MedicalService
@@ -397,18 +412,26 @@ classDiagram
 
 Trong thiết kế này, các Manager sở hữu tập đối tượng do mình quản lý trong RAM. Vì vậy quan hệ được mô tả bằng Composition; liên kết giữa các phân hệ dùng ID hoặc tham chiếu tạm an toàn. Nếu thiết kế lưu trữ thay đổi sang đối tượng được sở hữu bởi nơi khác, cần cập nhật ký hiệu Aggregation tương ứng.
 
+### Quy tắc thống nhất về ID tự tăng
+
+- Tất cả ID định danh (`Patient.id`, `Doctor.id`, `MedicalService.id`, `MedicalRecord.id`, `Invoice.id`) sử dụng kiểu `int`, bắt đầu từ 1. Các trường liên kết `patientId`, `doctorId`, `serviceId`, `medicalRecordId` cũng dùng `int`, nhận ID đã tồn tại của đối tượng tương ứng.
+- Mỗi Manager sở hữu bộ đếm private `int nextId = 1;` riêng cho nhóm đối tượng của mình; riêng ServiceManager dùng chung một bộ đếm cho cả ba loại dịch vụ. ID chỉ cần duy nhất trong từng nhóm, không cần duy nhất toàn hệ thống.
+- Khi thêm mới, Manager kiểm tra dữ liệu, cấp ID tiếp theo và truyền ID vào constructor của đối tượng. Tăng bộ đếm sau khi thêm thành công; không cấp lại ID của đối tượng đã ngừng hoạt động hoặc bị hủy, không dùng vị trí trong vector làm ID.
+- ID không được nhập thủ công từ giao diện, không có setter công khai. ID định danh của đối tượng không thay đổi sau khi tạo; các trường liên kết chỉ được thay đổi theo quy tắc nghiệp vụ của phiếu khám. Getter ID và phương thức tìm chính xác theo ID dùng kiểu `int`.
+- Kiểm tra giới hạn `int` trước khi tăng bộ đếm; từ chối tạo mới khi không còn ID hợp lệ. Nếu triển khai lưu file sau này, phải lưu và khôi phục bộ đếm theo mục 8.
+
 ### 5.1. PatientManager (Quản lý bệnh nhân)
 
 - Chứa danh sách Patient (Bệnh nhân), dự kiến vector<Patient>.
-- `addPatient(...)`: kiểm tra mã trùng và thêm mới.
+- `addPatient(...)`: kiểm tra dữ liệu, tự cấp ID và thêm mới.
 - `listPatients() const`: lấy danh sách đọc.
-- `findById(...) const`, `searchPatients(...) const`: tìm theo mã, tên, số điện thoại.
+- `findById(int id) const`, `searchPatients(...) const`: tìm theo mã, tên, số điện thoại.
 - `updatePatient(...)`: cập nhật thông tin hợp lệ.
 
 ### 5.2. DoctorManager (Quản lý bác sĩ)
 
 - Chứa danh sách Doctor (Bác sĩ).
-- `addDoctor(...)`, `listDoctors() const`, `findById(...) const`.
+- `addDoctor(...)`, `listDoctors() const`, `findById(int id) const`.
 - `searchDoctors(...) const`: theo mã, tên, chuyên khoa.
 - `updateDoctor(...)`, `setDoctorActive(...)`.
 - Chỉ cung cấp bác sĩ đang hoạt động để phân công lượt khám mới.
@@ -417,7 +440,7 @@ Trong thiết kế này, các Manager sở hữu tập đối tượng do mình 
 
 - Sở hữu tập dịch vụ thuộc các lớp con thông qua kiểu lớp cha.
 - Có thể dùng vector<unique_ptr<MedicalService>> nếu nhóm đã hiểu RAII; nếu dùng con trỏ thô sở hữu, phải quản lý vòng đời và giải phóng an toàn.
-- `addService(...)`, `listServices() const`, `findById(...) const`.
+- `addService(...)`, `listServices() const`, `findById(int id) const`.
 - `updateService(...)`: cập nhật giá và thuộc tính đúng lớp con, không thay đổi loại đối tượng một cách tùy tiện.
 - `deactivateService(...)`: ngừng cung cấp, không xóa lịch sử.
 - Khi xem giá hoặc ghi nhận dịch vụ, gọi calculateCost() qua lớp cha.
@@ -425,8 +448,8 @@ Trong thiết kế này, các Manager sở hữu tập đối tượng do mình 
 ### 5.4. MedicalRecordManager (Quản lý phiếu khám)
 
 - Chứa danh sách MedicalRecord (Phiếu khám).
-- `createRecord(...)`: kiểm tra bệnh nhân tồn tại, bác sĩ hợp lệ và mã phiếu duy nhất.
-- `getRecord(...) const`, `listRecords() const`.
+- `createRecord(...)`: kiểm tra bệnh nhân tồn tại, bác sĩ hợp lệ, tự cấp ID phiếu duy nhất.
+- `getRecord(int id) const`, `listRecords() const`.
 - `startExamination(...)`: chỉ bắt đầu khi phiếu ở trạng thái PAID_WAITING (đã thanh toán, chờ khám).
 - `addServiceToRecord(...)`: chỉ khi chưa lập hóa đơn, lấy dịch vụ đang hoạt động, gọi hàm ảo tính giá, tạo ServiceItem.
 - `removeServiceFromRecord(...)`: chỉ trước khi lập hóa đơn; `completeRecord(..., diagnosis)`: ghi kết quả một lần và hoàn tất lượt khám đã thanh toán.
@@ -435,8 +458,8 @@ Trong thiết kế này, các Manager sở hữu tập đối tượng do mình 
 ### 5.5. BillingManager (Quản lý thanh toán)
 
 - Chứa danh sách Invoice (Hóa đơn).
-- `createInvoice(...)`: chỉ lập khi phiếu đã tiếp nhận, có ít nhất một dịch vụ hợp lệ, thông tin tiếp nhận đầy đủ và chưa có hóa đơn. Lập hóa đơn chốt danh sách dịch vụ và chuyển phiếu sang chờ thanh toán.
-- `getInvoice(...) const`, `listPaidInvoices() const`.
+- `createInvoice(...)`: tự cấp ID hóa đơn và chỉ lập khi phiếu đã tiếp nhận, có ít nhất một dịch vụ hợp lệ, thông tin tiếp nhận đầy đủ và chưa có hóa đơn. Lập hóa đơn chốt danh sách dịch vụ và chuyển phiếu sang chờ thanh toán.
+- `getInvoice(int id) const`, `listPaidInvoices() const`.
 - `payInvoice(...)`: xác minh trạng thái cả hai đối tượng, ghi thời gian thanh toán, chuyển hóa đơn sang PAID và phiếu sang PAID_WAITING (đã thanh toán, chờ khám).
 - `cancelInvoiceAndRecord(...)`: chỉ hủy trước thanh toán, đảm bảo trạng thái nhất quán.
 - Cung cấp nội dung hóa đơn để Console hiển thị; không tự xử lý giao diện nhập liệu.
@@ -515,15 +538,15 @@ flowchart TD
     R --> S["Ghi nhận chẩn đoán và hoàn tất khám"]
 ```
 
-Ví dụ phiếu PK001 có một lượt khám da liễu 200.000 đồng, một gói xét nghiệm máu 150.000 đồng và một lượt siêu âm 250.000 đồng. Tổng viện phí = 600.000 đồng. Bệnh nhân thanh toán đủ 600.000 đồng trước khi được bắt đầu khám. Sau thanh toán, sửa giá siêu âm trong danh mục không ảnh hưởng hóa đơn này; bác sĩ ghi nhận kết quả chẩn đoán khi khám xong.
+Ví dụ phiếu khám có ID 1 có một lượt khám da liễu 200.000 đồng, một gói xét nghiệm máu 150.000 đồng và một lượt siêu âm 250.000 đồng. Tổng viện phí = 600.000 đồng. Bệnh nhân thanh toán đủ 600.000 đồng trước khi được bắt đầu khám. Sau thanh toán, sửa giá siêu âm trong danh mục không ảnh hưởng hóa đơn này; bác sĩ ghi nhận kết quả chẩn đoán khi khám xong.
 
 ## 8. Lưu trữ dữ liệu không dùng Database
 
 - Trong phiên chạy, các Manager giữ danh sách đối tượng trong RAM bằng vector.
-- Liên kết sử dụng mã ID ổn định, không lưu địa chỉ con trỏ vào file. Tìm kiếm và truy cập thông qua Manager.
+- Liên kết sử dụng ID kiểu `int` ổn định, không lưu địa chỉ con trỏ vào file. Tìm kiếm và truy cập thông qua Manager.
 - Không cần tạo bảng SQL, API hoặc Controller.
 - Nếu triển khai lưu trữ TXT/CSV theo chức năng mở rộng tự chọn, phải lưu loại dịch vụ và thuộc tính lớp con để khôi phục đúng đối tượng đa hình; lưu đơn giá đã chốt của ServiceItem, không tính lại bằng giá hiện hành.
-- Khi đọc dữ liệu, kiểm tra trùng mã, liên kết tồn tại, trạng thái và tổng tiền nhất quán trước khi đưa dữ liệu vào phiên chạy.
+- Khi đọc dữ liệu, kiểm tra ID nguyên dương, không trùng trong từng nhóm đối tượng, liên kết tồn tại, trạng thái và tổng tiền nhất quán trước khi đưa dữ liệu vào phiên chạy. Lưu cả bộ đếm ID tiếp theo của từng Manager để không cấp lại ID đã sử dụng; nếu dữ liệu cũ không có bộ đếm, khôi phục bằng ID lớn nhất đã lưu cộng 1 và kiểm tra giới hạn kiểu int.
 
 ```mermaid
 flowchart LR
@@ -546,7 +569,9 @@ Các ca kiểm thử đề xuất (chưa chạy, kết quả mong đợi):
 | Mã | Tình huống | Kết quả mong đợi |
 |---|---|---|
 | TC01 | Thêm bệnh nhân hợp lệ | Thêm thành công. |
-| TC02 | Thêm bệnh nhân trùng mã hoặc tên trống | Từ chối, dữ liệu cũ giữ nguyên. |
+| TC02 | Thêm bệnh nhân tên trống hoặc nạp dữ liệu có ID trùng | Từ chối, dữ liệu cũ giữ nguyên. |
+| TC02a | Tạo liên tiếp 2 bệnh nhân hợp lệ từ danh sách rỗng | Manager tự cấp ID 1 và 2, không trùng, không cần nhập mã. |
+| TC02b | Tạo dịch vụ thuộc 2 lớp con khác nhau | ServiceManager tự cấp ID khác nhau từ cùng bộ đếm. |
 | TC03 | Tạo phiếu với bác sĩ ngừng hoạt động | Từ chối. |
 | TC04 | Dịch vụ có giá âm hoặc số chỉ số bằng 0 | Từ chối. |
 | TC05 | Tính phí Consultation qua con trỏ MedicalService | Ra đúng giá cơ bản + phụ phí chuyên khoa. |
