@@ -42,33 +42,24 @@ namespace{
         }
     }
 
-    void handleAddDoctor(DoctorManager &manager){
-        std::string idText = readLine("Nhap ma bac si: ");
+    void handleAddDoctor(DoctorManager &manager) {
         std::string name = readLine("Nhap ho ten: ");
-        std::string phone = readLine("Nhap so dien thoai: ");
         std::string specialty = readLine("Nhap chuyen khoa: ");
+        std::string phone = readLine("Nhap so dien thoai: ");
 
-        try{
-            int id;
-            if (!parseDoctorId(idText, id)){
-                throw std::invalid_argument("Ma bac si");
-            }
-            Doctor doctor(id, name, phone, specialty, true);
-            if (manager.add(doctor)){
-                std::cout << "Them bac si thanh cong!\n";
-            }else{
-                std::cout << "Loi: Ma bac si da ton tai.\n";
-            }
-        }catch (const std::invalid_argument &e){
+        try {
+            Doctor &added = manager.addDoctor(name, specialty, phone, true);
+            std::cout << "Them bac si thanh cong! (Ma BS duoc cap: " << added.getId() << ")\n";
+        } catch (const std::invalid_argument &e) {
             std::cout << "Du lieu khong hop le: " << e.what() << "\n";
         }
     }
 
-    void handleUpdateDoctor(DoctorManager &manager){
+    void handleUpdateDoctor(DoctorManager &manager) {
         std::string idText = readLine("Nhap ma bac si can sua: ");
         int id;
         Doctor *doctor = parseDoctorId(idText, id) ? manager.findById(id) : nullptr;
-        if (doctor == nullptr){
+        if (doctor == nullptr) {
             std::cout << "Khong tim thay bac si co ma: " << idText << "\n";
             return;
         }
@@ -78,19 +69,17 @@ namespace{
         std::cout << "(Nhan Enter de giu nguyen gia tri cu)\n";
 
         std::string newName = readLine("Ten moi: ");
-        std::string newPhone = readLine("So dien thoai moi: ");
         std::string newSpecialty = readLine("Chuyen khoa moi: ");
+        std::string newPhone = readLine("So dien thoai moi: ");
 
-        try{
-            if (!newName.empty())
-                doctor->setName(newName);
-            if (!newPhone.empty())
-                doctor->setPhone(newPhone);
-            if (!newSpecialty.empty())
-                doctor->setSpecialty(newSpecialty);
+        std::string finalName = newName.empty() ? doctor->getName() : newName;
+        std::string finalSpecialty = newSpecialty.empty() ? doctor->getSpecialty() : newSpecialty;
+        std::string finalPhone = newPhone.empty() ? doctor->getPhone() : newPhone;
+
+        if (doctor->updateInformation(finalName, finalSpecialty, finalPhone)) {
             std::cout << "Cap nhat thong tin thanh cong!\n";
-        }catch (const std::invalid_argument &e){
-            std::cout << "Cap nhat that bai: " << e.what() << "\n";
+        } else {
+            std::cout << "Cap nhat that bai: Du lieu khong hop le (khong duoc de trong toan dau cach).\n";
         }
     }
 
