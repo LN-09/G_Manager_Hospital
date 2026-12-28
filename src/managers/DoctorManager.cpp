@@ -13,11 +13,24 @@ namespace {
     }
 }
 
-bool DoctorManager::add(const Doctor& doctor){
-    if (findById(doctor.getId()) != nullptr){
+Doctor& DoctorManager::addDoctor(const std::string& name,
+                                 const std::string& specialty,
+                                 const std::string& phone,
+                                 bool active) {
+    Doctor doctor(nextId_, name, specialty, phone, active);
+    nextId_++;
+    doctors_.push_back(doctor);
+    return doctors_.back();
+}
+
+bool DoctorManager::add(const Doctor& doctor) {
+    if (findById(doctor.getId()) != nullptr) {
         return false;
     }
     doctors_.push_back(doctor);
+    if (doctor.getId() >= nextId_) {
+        nextId_ = doctor.getId() + 1;
+    }
     return true;
 }
 

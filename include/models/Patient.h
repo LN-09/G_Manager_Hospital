@@ -16,11 +16,13 @@ class Patient{
                 const std::string& gender, const std::string& address, const std::string& phone);
         int getId() const;
         const std::string& getFullName() const;
+        const std::string& getBirthDate() const;
+        const std::string& getGender() const;
+        const std::string& getAddress() const;
         const std::string& getPhone() const;
         ~Patient();
         void updateInformation(std::string fullName, std::string birthDate, std::string gender,
                                std::string address, std::string phone);
+        void registerPatient();
         void displayInformation() const;
-        void ListPatient() const;
-        friend Patient* findPatientByKeyWord(const std::string& keyword);
 };

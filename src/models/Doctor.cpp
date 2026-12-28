@@ -45,22 +45,28 @@ bool Doctor::isActive() const{
     return active;
 }
 
-bool Doctor::setName(const std::string &){
-    // TODO
-    return false;
+bool Doctor::setName(const std::string &name){
+    if(!isNotBlank(name)){
+        return false;
+    }
+    fullName = name;
+    return true;
 }
 
 bool Doctor::setSpecialty(const std::string &specialty){
-    if (!isNotBlank(specialty)){
+    if(!isNotBlank(specialty)){
         return false;
     }
     this->specialty = specialty;
     return true;
 }
 
-bool Doctor::setPhone(const std::string &){
-    // TODO
-    return false;
+bool Doctor::setPhone(const std::string &phone) {
+    if (!isNotBlank(phone)) {
+        return false;
+    }
+    this->phone = phone;
+    return true;
 }
 
 void Doctor::setActive(bool active){

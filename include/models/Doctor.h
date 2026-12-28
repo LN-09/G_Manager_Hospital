@@ -27,7 +27,7 @@ class Doctor{
         void setActive(bool active);
 
         bool updateInformation(const std::string &name,
-                            const std::string &phone,
-                            const std::string &specialty);
+                               const std::string &specialty,
+                               const std::string &phone);
         void printInfo() const;
 };
