@@ -2,18 +2,15 @@
 #include <iostream>
 #include <stdexcept>
 
-ImagingService::ImagingService(const std::string& id, const std::string& name, long long basePrice, long long technicalFee)
+ImagingService::ImagingService(int id, const std::string& name, long long basePrice, long long technicalFee)
     : MedicalService(id, name, basePrice), technicalFee(technicalFee) {
-    if (technicalFee < 0 || technicalFee > MAX_MONEY)
-        throw std::invalid_argument("Phu phi ky thuat phai tu 0 den 1000000000");
+    if (!isValidExtra(technicalFee)) throw std::invalid_argument("Phu phi ky thuat khong hop le");
 }
 
-long long ImagingService::calculateCost(int quantity) const {
-    if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return (getBasePrice() + technicalFee) * quantity;
-}
-
-std::string ImagingService::getType() const { return "Imaging"; }
+bool ImagingService::isValidExtra(long long value) const { return value >= 0 && value <= MAX_MONEY; }
+void ImagingService::setExtra(long long value) { this->technicalFee = value; }
+long long ImagingService::calculateCost() const { return getBasePrice() + technicalFee; }
+std::string ImagingService::getType() const { return "ImagingService"; }
 
 void ImagingService::printInfo() const {
     MedicalService::printInfo();
