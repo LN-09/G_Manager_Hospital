@@ -2,18 +2,15 @@
 #include <iostream>
 #include <stdexcept>
 
-LaboratoryTest::LaboratoryTest(const std::string& id, const std::string& name, long long basePrice, int testCount)
+LaboratoryTest::LaboratoryTest(int id, const std::string& name, long long basePrice, int testCount)
     : MedicalService(id, name, basePrice), testCount(testCount) {
-    if (testCount <= 0 || testCount > 1000)
-        throw std::invalid_argument("So chi so phai tu 1 den 1000");
+    if (!isValidExtra(testCount)) throw std::invalid_argument("So chi so khong hop le");
 }
 
-long long LaboratoryTest::calculateCost(int quantity) const {
-    if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return getBasePrice() * testCount * quantity;
-}
-
-std::string LaboratoryTest::getType() const { return "LabTest"; }
+bool LaboratoryTest::isValidExtra(long long value) const { return value > 0 && value <= 100; }
+void LaboratoryTest::setExtra(long long value) { this->testCount = static_cast<int>(value); }
+long long LaboratoryTest::calculateCost() const { return getBasePrice() * testCount; }
+std::string LaboratoryTest::getType() const { return "LaboratoryTest"; }
 
 void LaboratoryTest::printInfo() const {
     MedicalService::printInfo();

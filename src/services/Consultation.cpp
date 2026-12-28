@@ -2,18 +2,15 @@
 #include <iostream>
 #include <stdexcept>
 
-Consultation::Consultation(const std::string& id, const std::string& name, long long basePrice, long long specialtyFee)
+Consultation::Consultation(int id, const std::string& name, long long basePrice, long long specialtyFee)
     : MedicalService(id, name, basePrice), specialtyFee(specialtyFee) {
-    if (specialtyFee < 0 || specialtyFee > MAX_MONEY)
-        throw std::invalid_argument("Phu phi chuyen khoa phai tu 0 den 1000000000");
+    if (!isValidExtra(specialtyFee)) throw std::invalid_argument("Phu phi chuyen khoa khong hop le");
 }
 
-long long Consultation::calculateCost(int quantity) const {
-    if (quantity <= 0) throw std::invalid_argument("So luong phai lon hon 0");
-    return (getBasePrice() + specialtyFee) * quantity;
-}
-
-std::string Consultation::getType() const { return "Examination"; }
+bool Consultation::isValidExtra(long long value) const { return value >= 0 && value <= MAX_MONEY; }
+void Consultation::setExtra(long long value) { this->specialtyFee = value; }
+long long Consultation::calculateCost() const { return getBasePrice() + specialtyFee; }
+std::string Consultation::getType() const { return "Consultation"; }
 
 void Consultation::printInfo() const {
     MedicalService::printInfo();
