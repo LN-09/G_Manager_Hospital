@@ -9,7 +9,7 @@ esac
 msg=${msg#"${branch}_"}
 
 if ! echo "$msg" | grep -qE '^(Create|Read|Update|Delete): .+'; then
-  echo "Sai format. Vi du: git commit -m \"Create: Them benh nhan\""
+  echo "Sai format. Vi du: git commit -m \"dev_nhánh/Create: Thông tin them benh nhan\""
   exit 1
 fi
 
