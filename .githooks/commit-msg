@@ -1,16 +1,31 @@
 #!/bin/sh
+
 branch=$(git branch --show-current)
 msg=$(head -n 1 "$1")
 
+# Bỏ qua merge và revert
 case "$msg" in
-  Merge*|Revert*) exit 0 ;;
+    Merge*|Revert*) exit 0 ;;
 esac
 
-msg=${msg#"${branch}_"}
+# Bắt buộc có tên nhánh/
+case "$msg" in
+    "${branch}/"*)
+        msg=${msg#"${branch}/"}
+        ;;
+    *)
+        echo "Sai format!"
+        echo "Vi du: ${branch}/Create: Them benh nhan"
+        exit 1
+        ;;
+esac
 
+# Kiểm tra loại commit
 if ! echo "$msg" | grep -qE '^(Create|Read|Update|Delete): .+'; then
-  echo "Sai format. Vi du: git commit -m \"Create: Them benh nhan\""
-  exit 1
+    echo "Sai format!"
+    echo "Vi du: ${branch}/Create: Them benh nhan"
+    exit 1
 fi
 
-echo "${branch}_${msg}" > "$1"
+# Ghi lại commit message
+echo "${branch}/${msg}" > "$1"
