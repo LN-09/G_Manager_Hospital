@@ -11,7 +11,7 @@ msg=${msg#"${branch}_"}
 
 if ! echo "$msg" | grep -qE '^(Create|Read|Update|Delete): .+'; then
     echo "Sai format!"
-    echo "Vi du: ${branch}_Create: Them benh nhan"
+    echo "Vi du: ${branch}/Create: Them benh nhan"
     exit 1
 fi
 
